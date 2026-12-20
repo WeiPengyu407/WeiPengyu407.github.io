@@ -31,9 +31,24 @@ export const ABOUT = [
   "写作原则：每篇都是自己踩完才写的，会写清楚怎么定位到原因，不写「理论上应该可以」。",
 ];
 
-// href 为空是最终状态，不是待填的占位符：pengyu 至今只正式发布过 music-unlock 一个项目，
-// 其余都只在本机跑，没有公开仓库可指。模板遇到空 href 会渲染成纯文本而不是死链。
+// 有公开仓库就把 href 指向仓库首页。没有就留空，模板会把项目名显示成纯文本。
 export const PROJECTS = [
+  {
+    name: "方块补全",
+    blurb:
+      "给 PCL2 配的 Minecraft Java 版下载器。装新实例时按哈希去重，同一份资源有好几个名字也只下载一次。启动还归 PCL2。",
+    finding:
+      "怎么知道装完真能玩？在 Windows Server 2025 上用 PCL2 进了原版 1.20.1 的试玩世界。按住空格 1.5 秒，退出后查存档，里面记了 3 次跳跃。",
+    href: "https://github.com/WeiPengyu407/craft-download-companion",
+  },
+  {
+    name: "AGENTS.md 逐行对照",
+    blurb:
+      "给 Linux 版 ChatGPT 自带的编辑器打了个补丁。改一行绿色源码，上方的 Markdown 预览跟着变。点预览就能跳回对应的源码行。",
+    finding:
+      "窗口一窄，一行源码能折成好几行，行号却没变。用 DOM Range 量出浏览器在哪个字换了行，预览才能跟着对齐。",
+    href: "https://github.com/WeiPengyu407/agents-md-linux",
+  },
   {
     name: "picture-lock",
     blurb: "把 Windows 的图片密码锁屏搬到 KDE Plasma Wayland。",
