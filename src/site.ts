@@ -78,9 +78,9 @@ export const PROJECTS = [
   {
     name: "kimi-webui-ctrl-s-fix",
     blurb:
-      "一个用户脚本：Kimi Code Web UI 把「插嘴」绑在 Ctrl+S 上，和浏览器的「保存页面」撞了，按下去只会弹保存对话框。",
+      "给 Kimi Code Web 写的 Ctrl+S 脚本。原想拦住浏览器的「保存页面」，第一版把「插嘴」也拦了。",
     finding:
-      "在捕获阶段 preventDefault，只掐掉浏览器的默认行为，事件继续往下传，页面自己的处理器照常收到。",
+      "ProseMirror 会跳过已被取消的按键。新版改在冒泡阶段兜底。实测 Kimi Code 2.10.1，不装脚本也能插嘴。",
     href: "https://github.com/WeiPengyu407/kimi-webui-ctrl-s-fix",
   },
   {
