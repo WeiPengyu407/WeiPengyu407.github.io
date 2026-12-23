@@ -22,13 +22,13 @@ export const SITE = {
 export const HERO = {
   eyebrow: "调试笔记",
   title: "我在 Linux 桌面上折腾底层，踩过的坑都写在这里。",
-  lede: "给 KDE Plasma 换了个锁屏，桌面底下那条面板就没了。还有一回，我让两个 AI agent 互相派活，信箱里明明有任务，读出来却是空的。两回都没报错。",
+  lede: "KDE Plasma、Wayland、多个 AI agent 协作。程序的行为明明不对，日志里却连一条报错都没有。我主要写的就是这类最难查的问题。",
 };
 
 export const ABOUT = [
   "软件工程师。日常在 openSUSE Tumbleweed + KDE Plasma Wayland 上折腾。",
   "业余在搭一套自己的 AI 工作流：让多个 agent 共享一份持久记忆，并且互相验收对方的活。",
-  "我只写自己动手试过的事。起初猜错了什么，后来又是怎么查出来的，都一并写下来。",
+  "写作原则：每篇都是自己踩完才写的，会写清楚怎么定位到原因，不写「理论上应该可以」。",
 ];
 
 // 有公开仓库就把 href 指向仓库首页。没有就留空，模板会把项目名显示成纯文本。
@@ -52,20 +52,20 @@ export const PROJECTS = [
   {
     name: "picture-lock",
     blurb: "把 Windows 的图片密码锁屏搬到 KDE Plasma Wayland。",
-    finding: "为了改完代码就能试，我把锁屏目录换成了软链接。再一锁屏，出来的还是 KDE 默认的密码框，日志里连句提示都没有。",
+    finding: "最难查的是几个日志里零报错的静默回退，绕了很久才找到。",
     href: "",
   },
   {
     name: "双 agent 外置大脑",
     blurb:
       "让 Kimi Code 和 Cursor 共用一个 Obsidian vault 当记忆，配异步信箱协议和回写纪律。",
-    finding: "有项任务标了「已完成」。我追问 Kimi 当时验了哪几步，它回了六个字——「不确定，无记录」。",
+    finding: "比起共享记忆，验收更难。agent 标了「已完成」的东西可能根本没生效。",
     href: "",
   },
   {
     name: "女娲造人",
     blurb: "输入一个人名，自动调研并产出一套可运行的人物思维框架 skill。",
-    finding: "语录好找。碰上一件他没谈过的事，他会先问什么，又会怎么下判断？",
+    finding: "光收集一个人说过的话，得到的只是一堆语录。要捕捉的是他怎么想。",
     href: "",
   },
   {
