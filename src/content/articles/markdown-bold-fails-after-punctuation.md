@@ -1,6 +1,6 @@
 ---
-title: Markdown 加粗失效不是中文的问题，是标点紧挨闭合星号的问题
-saves: 如果一处加粗渲染成了字面星号，别去换渲染器、也别怀疑全角标点。闭合的星号前面紧邻标点、后面又紧跟文字时，CommonMark 规定它不构成合法闭合。中文写作几乎必踩，英文几乎踩不到。
+title: Markdown 加粗怎么变成了四个星号？
+saves: 两个星号夹在句号和下一句的首字之间时，CommonMark 会把它们当作普通字符。把句号挪到星号后面，加粗就恢复了。
 date: 2026-08-24
 tags: ["Markdown", "CommonMark", "静默失败"]
 featured: true
