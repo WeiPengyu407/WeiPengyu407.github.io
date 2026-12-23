@@ -1,6 +1,6 @@
 ---
 title: 别在 KDE Plasma 上试 swaylock 了，KWin 没实现 ext-session-lock-v1
-saves: swaylock、hyprlock、waylock 这一整类锁屏在 Plasma Wayland 上不是配置问题，是协议根本没实现。省你一天的排查。
+saves: Plasma Wayland 上的 KWin 根本没实现 swaylock、hyprlock、waylock 这类锁屏所需的协议，调配置也没用。省你一天的排查。
 date: 2026-08-24
 tags: ["KDE Plasma", "Wayland", "KWin"]
 featured: false
@@ -24,7 +24,7 @@ wayland-info | grep -i session_lock
 
 一行都没有。
 
-那么结论就很硬了：**KWin 不广播这个接口，所以任何依赖它的客户端都不可能工作**。这不是版本太老、不是编译选项、不是缺个开关。协议没实现，客户端连握手的对象都找不到。我这台是 KWin 6.7.4。
+那么结论就很硬了：**KWin 不广播这个接口，所以任何依赖它的客户端都不可能工作**。版本太老、编译选项不对、缺个开关，这几种可能都可以排除。协议没实现，客户端连握手的对象都找不到。我这台是 KWin 6.7.4。
 
 不过「grep 不到」有个平凡的解释：我可能把名字记错了。所以顺手把 `ext_` 开头的都列一遍：
 
@@ -38,13 +38,13 @@ interface: 'ext_data_control_manager_v1',       version:  1, name: 16
 interface: 'ext_idle_notifier_v1',              version:  2, name: 21
 ```
 
-三个 `ext_*` 都在，会话锁不在。这个组合比空结果有用得多：**KWin 对 `ext-*` 系列不是一概不实现，是挑着实现**。空闲通知它要，会话锁它不要。
+三个 `ext_*` 都在，会话锁不在。这个组合比空结果有用得多：**KWin 只实现了 `ext-*` 系列中的一部分协议**。空闲通知它要，会话锁它不要。
 
 顺带一个容易记错的点：空闲那个协议叫 `ext-idle-notify-v1`，但它暴露出来的接口名是 `ext_idle_notifier_v1`——多一个 `r`。grep 的时候按协议名去搜会搜不到，我第一次就栽在这儿。
 
 ## 为什么是这样
 
-因为 KDE 早在这个协议出现之前就有自己的一整套锁屏：`kscreenlocker`。它的锁定不走 Wayland 协议，而是 KWin 内部直接接管输入和渲染，外加一个独立的 greeter 进程走 PAM。从 KDE 的角度看，`ext-session-lock-v1` 解决的是他们已经解决了的问题，而且换过去意味着要动一套涉及安全边界的成熟代码。
+因为 KDE 早在这个协议出现之前就有自己的一整套锁屏：`kscreenlocker`。它的锁定不走 Wayland 协议。KWin 在内部直接接管输入和渲染，另有一个独立的 greeter 进程走 PAM。从 KDE 的角度看，`ext-session-lock-v1` 解决的是他们已经解决了的问题，而且换过去意味着要动一套涉及安全边界的成熟代码。
 
 我不评价这个取舍。**但它对使用者的实际后果是：在 Plasma 上，你没有「换一个锁屏程序」这个选项**。你只有「改造 kscreenlocker」这个选项。
 

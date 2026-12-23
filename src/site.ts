@@ -22,7 +22,7 @@ export const SITE = {
 export const HERO = {
   eyebrow: "调试笔记",
   title: "我在 Linux 桌面上折腾底层，踩过的坑都写在这里。",
-  lede: "KDE Plasma、Wayland、多个 AI agent 协作。最难查的从来不是报错，而是那些日志里一个字都不报、但行为就是不对的失败——我写的主要就是这一类。",
+  lede: "KDE Plasma、Wayland、多个 AI agent 协作。程序的行为明明不对，日志里却连一条报错都没有。我主要写的就是这类最难查的问题。",
 };
 
 export const ABOUT = [
@@ -59,13 +59,13 @@ export const PROJECTS = [
     name: "双 agent 外置大脑",
     blurb:
       "让 Kimi Code 和 Cursor 共用一个 Obsidian vault 当记忆，配异步信箱协议和回写纪律。",
-    finding: "真正难的不是共享，是验收：agent 标了「已完成」的东西可能根本没生效。",
+    finding: "比起共享记忆，验收更难。agent 标了「已完成」的东西可能根本没生效。",
     href: "",
   },
   {
     name: "女娲造人",
     blurb: "输入一个人名，自动调研并产出一套可运行的人物思维框架 skill。",
-    finding: "要捕捉的是这个人怎么想，不是他说过什么——否则产出的只是一堆语录。",
+    finding: "光收集一个人说过的话，得到的只是一堆语录。要捕捉的是他怎么想。",
     href: "",
   },
   {
